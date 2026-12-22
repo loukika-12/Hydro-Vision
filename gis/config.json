@@ -1,20 +1,21 @@
 {
     "layers": {
         "rainfall": {
-            "weight": 0.4,
-            "description": "High rainfall increases harvesting potential"
-        },
-        "slope": {
-            "weight": 0.2,
-            "description": "Lower slopes are better for infiltration and storage"
-        },
-        "land_use": {
-            "weight": 0.2,
-            "description": "Permeable surfaces are preferred"
+            "weight": 0.5,
+            "description": "NASA POWER district mean annual rainfall (mm), normalised /1500. Higher is better."
         },
         "groundwater_condition": {
-            "weight": 0.2,
-            "description": "Areas with declining water tables are priority for recharge"
+            "weight": 0.5,
+            "description": "Inverted NWIC groundwater depth (m below ground, normalised over 0-20 m). Shallower is better in real-data mode."
+        },
+        "slope": {
+            "weight": 0.0,
+            "description": "Not available for real GIS sites (no DEM layer integrated); weight 0 until a real slope raster is added. Legacy demo sites only."
+        },
+        "land_use": {
+            "weight": 0.0,
+            "description": "Not available for real GIS sites (no LULC layer integrated); weight 0 until a real LULC layer is added. Legacy demo sites only."
         }
-    }
+    },
+    "note": "Real-data suitability = renormalised weighted overlay of rainfall + groundwater only. The score is derived; station location/depth and district rainfall are the observations."
 }

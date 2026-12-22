@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.env
+instance/*.db
+*.log
+.pytest_cache/
+
+# The original NWIC SCADA hourly export is 162 MB (over GitHub's 100 MB/file
+# limit) and is NOT committed. Its processed monthly extract is in
+# data/processed/reservoir_scada_monthly.csv; see README/docs for how to
+# re-download it and verify its SHA-256.
+data/raw/nwic/water_level_and_dicharge_scada_hourly_telangana_2026.csv

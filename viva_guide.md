@@ -1,5 +1,7 @@
 # HydroVision Viva-Ready Guide
 
+> **Update (real-data integration, Dec 2026):** the app now runs on real Telangana data (NASA POWER weather, NWIC groundwater/reservoir, Census 2011 population, estimated demand). Where this guide mentions demo data, 80/60/40 thresholds or R²≈0.96, the current truth is in `docs/REAL_DATA_INTEGRATION.md`, `config/risk_thresholds.json` (LOW ≥35.6, MODERATE ≥27.9, HIGH ≥18.7 on WAI v2) and `models/model_metadata.json` (test R²≈0.81, MAE≈3.5). Reservoir storage-% and observed demand do not exist in the integrated data and are labelled as such.
+
 ## 1. What problem are we solving?
 We are addressing the fragmentation in water resource management. Most systems look at either groundwater, rainfall, or reservoir levels in isolation. HydroVision integrates these into a single "Decision Support System" (DSS) to predict total water availability and risk.
 

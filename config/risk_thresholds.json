@@ -1,6 +1,7 @@
 {
-    "low": 80.0,
-    "moderate": 60.0,
-    "high": 40.0,
-    "critical": 20.0
+    "low": 35.6,
+    "moderate": 27.9,
+    "high": 18.7,
+    "critical": 18.7,
+    "_comment": "WAI v2 training-period (<2025) quartiles of the real dataset: LOW >= 75th percentile (35.6), MODERATE >= median (27.9), HIGH >= 25th percentile (18.7), below that CRITICAL. Values are read by src/risk_classifier.py which uses low/moderate/high keys. Recalibrated 2026-12-22 because the previous 80/60/40 demo thresholds classify ~everything CRITICAL on the WAI v2 scale (mean 28.2)."
 }

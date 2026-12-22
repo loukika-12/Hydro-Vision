@@ -1,0 +1,16 @@
+date,location,station_code,station_name,district,reservoir_water_level_m,pond_level_ft_mean,pond_level_ft_max,hourly_obs,inflow_discharge_cusec_mean,reservoir_quality
+2026-03-01,Karimnagar,SC-DA-TLNG-LM,Lower Manair Dam_2,KARIMNAGAR,273.9480725625,898.779765625,899.74,128,0.0,NWIC_SCADA_Pond_Level_monthly_mean_ft_converted_to_m
+2026-04-01,Karimnagar,SC-DA-TLNG-LM,Lower Manair Dam_2,KARIMNAGAR,272.31760631906616,893.43046692607,897.55,514,0.0,NWIC_SCADA_Pond_Level_monthly_mean_ft_converted_to_m
+2026-05-01,Karimnagar,SC-DA-TLNG-LM,Lower Manair Dam_2,KARIMNAGAR,271.8066510447761,891.7541044776119,892.77,134,0.0,NWIC_SCADA_Pond_Level_monthly_mean_ft_converted_to_m
+2026-06-01,Karimnagar,SC-DA-TLNG-LM,Lower Manair Dam_2,KARIMNAGAR,271.324832,890.1733333333334,890.5,9,0.0,NWIC_SCADA_Pond_Level_monthly_mean_ft_converted_to_m
+2026-08-01,Karimnagar,SC-DA-TLNG-LM,Lower Manair Dam_2,KARIMNAGAR,272.9163916080692,895.3949855907781,901.77,347,0.0,NWIC_SCADA_Pond_Level_monthly_mean_ft_converted_to_m
+2026-03-01,Nirmal,SC-DA-TLNG-KN,Kaddam Narayan Reddy Dam,NIRMAL,210.98256000000003,692.2,692.2,127,3163.1159842519683,NWIC_SCADA_Pond_Level_monthly_mean_ft_converted_to_m
+2026-04-01,Nirmal,SC-DA-TLNG-KN,Kaddam Narayan Reddy Dam,NIRMAL,209.1460609373882,686.174740608229,692.2,559,3557.1593202146687,NWIC_SCADA_Pond_Level_monthly_mean_ft_converted_to_m
+2026-05-01,Nirmal,SC-DA-TLNG-KN,Kaddam Narayan Reddy Dam,NIRMAL,199.61842747169814,654.9161006289308,680.2,159,631.40821802935,NWIC_SCADA_Pond_Level_monthly_mean_ft_converted_to_m
+2026-06-01,Nirmal,SC-DA-TLNG-KN,Kaddam Narayan Reddy Dam,NIRMAL,193.4718,634.75,634.75,2,3151.468333333333,NWIC_SCADA_Pond_Level_monthly_mean_ft_converted_to_m
+2026-08-01,Nirmal,SC-DA-TLNG-KN,Kaddam Narayan Reddy Dam,NIRMAL,201.60678043165467,661.4395683453237,701.47,278,4.92,NWIC_SCADA_Pond_Level_monthly_mean_ft_converted_to_m
+2026-03-01,Nizamabad,SC-DA-TLNG-SR,Sri Ram Sagar Dam,NIZAMABAD,328.21449536842107,1076.8192105263158,1077.89,114,0.0,NWIC_SCADA_Pond_Level_monthly_mean_ft_converted_to_m
+2026-04-01,Nizamabad,SC-DA-TLNG-SR,Sri Ram Sagar Dam,NIZAMABAD,327.05096236162365,1073.0018450184502,1076.32,542,0.0,NWIC_SCADA_Pond_Level_monthly_mean_ft_converted_to_m
+2026-05-01,Nizamabad,SC-DA-TLNG-SR,Sri Ram Sagar Dam,NIZAMABAD,326.39268013793105,1070.8421264367817,1071.76,174,0.0,NWIC_SCADA_Pond_Level_monthly_mean_ft_converted_to_m
+2026-06-01,Nizamabad,SC-DA-TLNG-SR,Sri Ram Sagar Dam,NIZAMABAD,325.899272,1069.2233333333334,1069.39,9,0.0,NWIC_SCADA_Pond_Level_monthly_mean_ft_converted_to_m
+2026-08-01,Nizamabad,SC-DA-TLNG-SR,Sri Ram Sagar Dam,NIZAMABAD,328.96386764265134,1079.2777809798272,1080.28,347,0.0,NWIC_SCADA_Pond_Level_monthly_mean_ft_converted_to_m

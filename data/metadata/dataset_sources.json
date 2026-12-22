@@ -1,0 +1,56 @@
+{
+  "description": "Provenance for every dataset used by HydroVision. No demo/synthetic values are present in data/processed/water_resources_real_monthly.csv.",
+  "datasets": {
+    "groundwater_nwic_snapshot": {
+      "source": "Telangana Ground Water Dept / NWIC GW Manual Quarterly",
+      "url": "https://nwdp.nwic.gov.in/dataset/gwl-manual-quarterly-central-ground-water-board-department",
+      "file": "data/raw/nwic/gwl_manual_quarterly_telangana_gw_ts_2021_2025.csv",
+      "sha256": "86269b6791db41e0c21bf8b519641f43ba208736ecba9a68b15ac38b6690ba02",
+      "rows": 888,
+      "coverage": "888 stations, 30 districts, single date 2023-07-25",
+      "units": "Groundwater Level Quarterly Manual (meter) - depth to water level",
+      "license": "Not programmatically verified; check NWIC portal terms before redistribution beyond research."
+    },
+    "rainfall_nwic_station": {
+      "source": "Telangana Surface Water Dept / NWIC Manual Daily Rainfall",
+      "url": "https://nwdp.nwic.gov.in/",
+      "file": "data/raw/nwic/rainfall_manual_daily_telangana-sw_ap_1991_2020.csv",
+      "sha256": "a784b0522fdccf2410aa7177f8b7929016f6b93beadca60787989e547d0f5d04",
+      "rows": 771,
+      "coverage": "1 station (KSPDAMSITE, Khammam), 2002-08-01..2015-09-29, 771 daily obs",
+      "units": "mm/day",
+      "license": "Not programmatically verified; check NWIC portal terms."
+    },
+    "reservoir_scada": {
+      "source": "NWIC SCADA hourly water level & discharge, Telangana",
+      "url": "https://nwdp.nwic.gov.in/",
+      "raw_committed": false,
+      "raw_note": "162 MB original exceeds GitHub file-size limit; processed monthly extract is in data/processed/reservoir_scada_monthly.csv. SHA-256 of original at processing time is in the quality report.",
+      "sha256_original_when_processed": "1b864d6d3450451552a99759053a919cc1d6e8b2f4f1013e0c69fdcf8055a962",
+      "units": "Pond Level in ft in source, converted to m (x0.3048) in processed file",
+      "license": "Not programmatically verified; check NWIC portal terms."
+    },
+    "weather_nasa_power": {
+      "source": "NASA POWER (MERRA-2) monthly point API",
+      "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=PRECTOTCORR,T2M,RH2M",
+      "file": "data/raw/sources/nasa_power_monthly_telangana_districts.csv",
+      "rows": 4719,
+      "coverage": "33 districts, 2015-01-01..2026-11-01",
+      "units": "rainfall mm/month (mm/day x days), temperature degC, humidity %",
+      "license": "NASA POWER public data; cite NASA POWER project. See https://power.larc.nasa.gov/"
+    },
+    "population_census_2011": {
+      "source": "Census of India 2011 district population (present 33 Telangana districts)",
+      "url": "https://censusindia.gov.in/ ; table retrieved from https://en.wikipedia.org/wiki/List_of_districts_of_Telangana",
+      "file": "data/raw/sources/census_2011_population_telangana_districts.csv",
+      "rows": 33,
+      "units": "persons (2011), urban % (2011)",
+      "license": "Census of India publications are public; verify official PCA workbook before official use."
+    },
+    "water_demand_estimated": {
+      "source": "ESTIMATED - not observed. Census 2011 population x (rural 55 LPCD / urban 150 LPCD) + 20% conveyance loss, method as in NITI Aayog (2025) Water Budgeting in Aspirational Blocks.",
+      "file": "data/processed/census_2011_population_and_estimated_demand.csv",
+      "units": "m3/month (annual estimate / 12)"
+    }
+  }
+}

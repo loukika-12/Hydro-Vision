@@ -45,11 +45,14 @@ class TestMLPipeline(unittest.TestCase):
         """Verify that feature columns are consistent."""
         df_featured = self.fe.engineer_all(self.df)
         expected_cols = ['year', 'month', 'quarter', 'season_code']
-        for col in ['rainfall', 'groundwater_level', 'reservoir_storage']:
-            for lag in [1, 3, 6]:
-                expected_cols.append(f"{col}_lag_{lag}")
-            for roll in [3, 6]:
-                expected_cols.append(f"{col}_roll_{roll}")
+        # rainfall keeps 1/3/6 lags + 3/6 rolling; slower variables lag 1.
+        # All-null columns (e.g. reservoir_storage in the real dataset) are
+        # skipped by design instead of producing all-NaN features.
+        for lag in [1, 3, 6]:
+            expected_cols.append(f"rainfall_lag_{lag}")
+        for roll in [3, 6]:
+            expected_cols.append(f"rainfall_roll_{roll}")
+        expected_cols += ['groundwater_level_lag_1', 'reservoir_storage_lag_1']
         for col in expected_cols:
             self.assertIn(col, df_featured.columns)
 

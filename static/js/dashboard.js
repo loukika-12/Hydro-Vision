@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const res = await fetch(`${API_BASE}/locations`);
             const locations = await res.json();
+            if (!locations.includes(currentLocation)) currentLocation = locations[0];
             locSelect.innerHTML = locations.map(loc =>
                 `<option value="${loc}" ${loc === currentLocation ? 'selected' : ''}>${loc}</option>`
             ).join('');
@@ -38,7 +39,10 @@ document.addEventListener('DOMContentLoaded', () => {
         navItems.forEach(item => {
             item.addEventListener('click', (e) => {
                 e.preventDefault();
-                const target = item.id.replace('nav-', 'content-');
+                let target = item.id.replace('nav-', 'content-');
+                // Water Availability / Risk views reuse the dashboard section
+                // (KPIs + trend are the water-availability and risk view).
+                if (!document.getElementById(target)) target = 'content-dashboard';
 
                 // Update active class
                 navItems.forEach(i => i.classList.remove('active'));
@@ -53,7 +57,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if(target === 'content-gis') {
                     setTimeout(() => map.invalidateSize(), 200);
+                    updateMapLayer('suitability');
                 }
+                if(target === 'content-alerts') loadAlerts();
+                if(target === 'content-metrics') loadMetrics();
             });
         });
     }
@@ -79,9 +86,15 @@ document.addEventListener('DOMContentLoaded', () => {
             riskBadge.innerText = data.risk_level;
             riskBadge.className = `badge badge-risk-${data.risk_level.toLowerCase()}`;
 
-            // Mock values for GW and Res based on location for demo
-            document.getElementById('kpi-gw').innerText = `${(Math.random()*20 + 10).toFixed(1)} m`;
-            document.getElementById('kpi-res').innerText = `${(Math.random()*40 + 30).toFixed(1)}%`;
+            // Real latest observations from the database (no mock values).
+            const hist = await (await fetch(`${API_BASE}/water-data/${currentLocation}`)).json();
+            const latest = Array.isArray(hist) ? hist[0] : null;
+            document.getElementById('kpi-gw').innerText = latest && latest.groundwater_level != null
+                ? `${Number(latest.groundwater_level).toFixed(1)} m${latest.groundwater_imputed ? ' (state median)' : ''}`
+                : '-- m (no station)';
+            document.getElementById('kpi-res').innerText = latest && latest.reservoir_water_level_m != null
+                ? `${Number(latest.reservoir_water_level_m).toFixed(1)} m level`
+                : (latest && latest.reservoir_storage != null ? `${Number(latest.reservoir_storage).toFixed(1)}%` : '--% (no series)');
         } catch (e) { console.error("KPI update error", e); }
 
         // 2. Update Trend Chart
@@ -124,10 +137,50 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (e) { console.error("Trend chart error", e); }
     }
 
-    function updateFeatureChart() {
-        // Static features for demo as per ML model
-        const features = ['Groundwater', 'Reservoir', 'Rainfall', 'Temperature', 'Population'];
-        const importance = [0.45, 0.30, 0.15, 0.05, 0.05];
+    async function loadAlerts() {
+        const el = document.getElementById('alerts-list');
+        try {
+            const alerts = await (await fetch(`${API_BASE}/alerts`)).json();
+            el.innerHTML = alerts.length ? alerts.map(a => `
+                <div class="col-md-4 mb-3"><div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <span class="badge badge-risk-${(a.risk_level||'').toLowerCase()}">${a.risk_level}</span>
+                        <h6 class="mt-2">${a.location}</h6>
+                        <p class="small mb-1">Predicted availability: ${a.predicted_value ?? '--'}%</p>
+                        <p class="small mb-1">${a.message || ''}</p>
+                        <p class="small text-muted mb-0">Action: ${a.recommended_action || 'See message'}</p>
+                    </div></div></div>`).join('')
+                : '<div class="col-12"><p>No active alerts.</p></div>';
+        } catch (e) { el.innerHTML = '<div class="col-12"><p>Alerts unavailable.</p></div>'; }
+    }
+
+    async function loadMetrics() {
+        const ctx = document.getElementById('metricsChart').getContext('2d');
+        try {
+            const metrics = await (await fetch(`${API_BASE}/model-metrics`)).json();
+            const m = metrics[0] || {};
+            if (metricsChart) metricsChart.destroy();
+            metricsChart = new Chart(ctx, {
+                type: 'bar',
+                data: { labels: ['MAE', 'RMSE', 'R2'],
+                    datasets: [{ label: m.model || 'XGBoost (test holdout >=2025)',
+                        data: [m.mae ?? 0, m.rmse ?? 0, m.r2 ?? 0],
+                        backgroundColor: '#0dcaf0' }] },
+                options: { responsive: true, plugins: { legend: { display: true } },
+                    scales: { y: { beginAtZero: true } } }
+            });
+        } catch (e) { console.error('Metrics error', e); }
+    }
+
+    async function updateFeatureChart() {
+        // Actual importances from the trained model (GET /api/feature-importance).
+        let features = [], importance = [];
+        try {
+            const info = await (await fetch(`${API_BASE}/feature-importance`)).json();
+            const imp = info.feature_importance || {};
+            const sorted = Object.entries(imp).sort((a, b) => b[1] - a[1]).slice(0, 8);
+            features = sorted.map(s => s[0]); importance = sorted.map(s => s[1]);
+        } catch (e) { console.error('Feature importance error', e); }
 
         if(featureChart) featureChart.destroy();
 
@@ -171,7 +224,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     fillOpacity: 0.8
                 }).bindPopup(`
                     <strong>Suitability: ${site.class}</strong><br>
-                    Score: ${site.score}%
+                    Score (derived): ${site.score}%<br>
+                    ${site.district ? `District: ${site.district}<br>` : ''}
+                    ${site.groundwater_depth_m != null ? `GW depth (NWIC obs): ${site.groundwater_depth_m} m<br>` : ''}
+                    ${site.rainfall_annual_mm != null ? `Rainfall (NASA mean): ${Math.round(site.rainfall_annual_mm)} mm/yr` : ''}
                 `).addTo(suitabilityLayer);
             });
 

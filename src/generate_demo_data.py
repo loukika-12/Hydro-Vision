@@ -1,3 +1,5 @@
+# LEGACY (pre-real-data): synthetic demo generator, NOT used by the app anymore.
+# Real GIS/processed data comes from scripts/prepare_water_dataset.py. Kept for reference only.
 import pandas as pd
 import numpy as np
 import os

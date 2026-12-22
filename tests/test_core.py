@@ -31,15 +31,16 @@ class TestHydroVision(unittest.TestCase):
 
     def test_risk_classification(self):
         """Test if availability values map to correct risk levels."""
+        # WAI v2 quartile thresholds: low=35.6, moderate=27.9, high=18.7
         self.assertEqual(self.classifier.classify(90), "LOW")
-        self.assertEqual(self.classifier.classify(70), "MODERATE")
-        self.assertEqual(self.classifier.classify(50), "HIGH")
+        self.assertEqual(self.classifier.classify(30), "MODERATE")
+        self.assertEqual(self.classifier.classify(20), "HIGH")
         self.assertEqual(self.classifier.classify(10), "CRITICAL")
 
     def test_alert_generation(self):
         """Test if alerts are generated for high risk and suppressed for low risk."""
         alert_high = self.alert_engine.generate_alert(
-            "City A", "June 2027", 30.0, "HIGH", ["Low Rainfall"]
+            "City A", "June 2027", 20.0, "HIGH", ["Low Rainfall"]
         )
         self.assertIsNotNone(alert_high)
         self.assertEqual(alert_high['risk_level'], "HIGH")

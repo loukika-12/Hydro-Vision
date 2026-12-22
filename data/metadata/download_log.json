@@ -1,0 +1,51 @@
+{
+  "downloaded_at_utc": "2026-12-22T17:27:20.842293+00:00",
+  "nasa_power": {
+    "source_url": "https://power.larc.nasa.gov/api/temporal/monthly/point",
+    "parameters": "PRECTOTCORR,T2M,RH2M",
+    "period": "2015-2026",
+    "rows": 4752,
+    "locations": [
+      "Adilabad",
+      "Bhadradri Kothagudem",
+      "Hanamkonda",
+      "Hyderabad",
+      "Jagtial",
+      "Jangaon",
+      "Jayashankar Bhupalpally",
+      "Jogulamba Gadwal",
+      "Kamareddy",
+      "Karimnagar",
+      "Khammam",
+      "Komaram Bheem Asifabad",
+      "Mahabubabad",
+      "Mahabubnagar",
+      "Mancherial",
+      "Medak",
+      "Medchal-Malkajgiri",
+      "Mulugu",
+      "Nagarkurnool",
+      "Nalgonda",
+      "Narayanpet",
+      "Nirmal",
+      "Nizamabad",
+      "Peddapalli",
+      "Rajanna Sircilla",
+      "Ranga Reddy",
+      "Sangareddy",
+      "Siddipet",
+      "Suryapet",
+      "Vikarabad",
+      "Wanaparthy",
+      "Warangal",
+      "Yadadri Bhuvanagiri"
+    ],
+    "units": "PRECTOTCORR mm/day converted to mm/month via days-in-month; T2M degC monthly mean; RH2M % monthly mean",
+    "license_note": "NASA POWER data are publicly available; see https://power.larc.nasa.gov/ for citation/terms. Verify before redistribution outside research."
+  },
+  "census_2011_population": {
+    "source_url": "https://en.wikipedia.org/wiki/List_of_districts_of_Telangana (table headed 'Population (2011 census)', figures sourced to Census of India 2011; official portal https://censusindia.gov.in/)",
+    "rows": 33,
+    "note": "District boundaries are the present 33 Telangana districts; the 2011 Census published the then-undivided districts, so these are the Census-2011 figures re-aggregated to present boundaries as published in the cited table. Verify against the official PCA workbook before official use."
+  }
+}

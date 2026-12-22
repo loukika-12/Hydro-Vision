@@ -1,37 +1,78 @@
 {
     "metrics": {
-        "MAE": 1.61676902298257,
-        "MSE": 4.391682527448697,
-        "RMSE": 2.095634158780749,
-        "R2": 0.9709485462255495
+        "MAE": 3.502549294271156,
+        "MSE": 31.20239854223842,
+        "RMSE": 5.585910717352938,
+        "R2": 0.813171426898187
     },
     "feature_columns": [
         "rainfall",
         "temperature",
         "humidity",
-        "evaporation",
         "groundwater_level",
-        "reservoir_storage",
         "population",
         "water_demand",
-        "year",
+        "groundwater_imputed",
         "month",
         "quarter",
+        "season_code",
         "rainfall_lag_1",
         "rainfall_lag_3",
         "rainfall_lag_6",
-        "groundwater_level_lag_1",
-        "groundwater_level_lag_3",
-        "groundwater_level_lag_6",
-        "reservoir_storage_lag_1",
-        "reservoir_storage_lag_3",
-        "reservoir_storage_lag_6",
         "rainfall_roll_3",
         "rainfall_roll_6",
-        "groundwater_level_roll_3",
-        "groundwater_level_roll_6",
-        "reservoir_storage_roll_3",
-        "reservoir_storage_roll_6"
+        "groundwater_level_lag_1",
+        "temperature_lag_1",
+        "temperature_roll_3",
+        "humidity_lag_1"
     ],
-    "training_date": "2026-10-25T22:54:23.405808"
+    "training_date": "2026-12-22T23:01:18.469931",
+    "model_name": "XGBoost",
+    "target": "next_month_water_availability_index_v2_derived_proxy",
+    "feature_importance": {
+        "rainfall": 0.022576823830604553,
+        "temperature": 0.012758801691234112,
+        "humidity": 0.007842019200325012,
+        "groundwater_level": 0.26122838258743286,
+        "population": 0.02205698937177658,
+        "water_demand": 0.008770684711635113,
+        "groundwater_imputed": 0.0017690070671960711,
+        "month": 0.04860541969537735,
+        "quarter": 0.003054575528949499,
+        "season_code": 0.014110689982771873,
+        "rainfall_lag_1": 0.010024726390838623,
+        "rainfall_lag_3": 0.009473857469856739,
+        "rainfall_lag_6": 0.012615403160452843,
+        "rainfall_roll_3": 0.012868426740169525,
+        "rainfall_roll_6": 0.025671154260635376,
+        "groundwater_level_lag_1": 0.4334728419780731,
+        "temperature_lag_1": 0.014512969180941582,
+        "temperature_roll_3": 0.070643350481987,
+        "humidity_lag_1": 0.007943795993924141
+    },
+    "training_info": {
+        "input_file": "data/processed/water_resources_real_monthly.csv",
+        "rows_total": 4719,
+        "rows_modelled": 4488,
+        "train_rows_lt_2025": 3762,
+        "test_rows_ge_2025": 726,
+        "validation_window": "2023-01-01..2024-12-31 (baseline comparison)",
+        "test_window": ">=2025-01-01",
+        "groundwater_median_fill_m": 5.773833333333333,
+        "groundwater_imputed_districts": [
+            "Hyderabad",
+            "Mulugu",
+            "Yadadri Bhuvanagiri"
+        ],
+        "reservoir_note": "reservoir_storage (%) has no district series and is not a feature; reservoir_water_level_m (NWIC SCADA, 3 districts, 2026) is stored in the DB but not used as a model feature.",
+        "params": {
+            "n_estimators": 300,
+            "learning_rate": 0.05,
+            "max_depth": 4,
+            "subsample": 0.9,
+            "colsample_bytree": 0.9,
+            "reg_lambda": 1.0,
+            "random_state": 42
+        }
+    }
 }

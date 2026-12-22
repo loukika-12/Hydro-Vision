@@ -21,8 +21,12 @@ class TestHydroVisionAPI(unittest.TestCase):
                     location="ValidCity",
                     date=date,
                     rainfall=100.0,
+                    temperature=25.0,
+                    humidity=60.0,
                     groundwater_level=20.0,
+                    groundwater_imputed=0,
                     reservoir_storage=80.0,
+                    population=1000000.0,
                     water_demand=500000.0
                 )
                 db.session.add(data)
@@ -34,8 +38,12 @@ class TestHydroVisionAPI(unittest.TestCase):
                     location="ShortCity",
                     date=date,
                     rainfall=100.0,
+                    temperature=25.0,
+                    humidity=60.0,
                     groundwater_level=20.0,
+                    groundwater_imputed=0,
                     reservoir_storage=80.0,
+                    population=1000000.0,
                     water_demand=500000.0
                 )
                 db.session.add(data)
@@ -86,8 +94,9 @@ class TestHydroVisionAPI(unittest.TestCase):
         finally:
             # Restore metadata
             with app.app_context():
-                with open(meta_path, 'w') as f:
-                    json.dump({"feature_columns": original_cols}, f)
+                meta['feature_columns'] = original_cols
+            with open(meta_path, 'w') as f:
+                    json.dump(meta, f, indent=4)
 
 if __name__ == '__main__':
     unittest.main()

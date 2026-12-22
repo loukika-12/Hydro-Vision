@@ -108,7 +108,21 @@ class ModelTrainer:
 
         return self.best_model, self.metrics
 
-    def save_model(self, model, metrics, feature_cols=None):
+    def train_final_xgboost(self, X_train, y_train, X_test, y_test):
+        """Train the production XGBoost on trainval and evaluate on the
+        chronologically-held-out test period. Returns (model, test_metrics)."""
+        model = XGBRegressor(
+            n_estimators=300, learning_rate=0.05, max_depth=4,
+            subsample=0.9, colsample_bytree=0.9, reg_lambda=1.0,
+            random_state=self.config.RANDOM_STATE,
+        )
+        model.fit(X_train, y_train)
+        metrics = self.evaluate_model(y_test, model.predict(X_test))
+        self.best_model = model
+        self.metrics = metrics
+        return model, metrics
+
+    def save_model(self, model, metrics, feature_cols=None, extra=None):
         """Persists model, metadata, and feature schema to disk."""
         os.makedirs(self.config.MODEL_PATH, exist_ok=True)
 
@@ -121,6 +135,8 @@ class ModelTrainer:
             "feature_columns": feature_cols,
             "training_date": datetime.now().isoformat()
         }
+        if extra:
+            meta_data.update(extra)
         with open(meta_file, 'w') as f:
             import json
             json.dump(meta_data, f, indent=4)
